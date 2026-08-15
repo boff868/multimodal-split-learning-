@@ -1,15 +1,22 @@
 # Multimodal Split Learning
 
-This repository currently contains two groups of coursework/research files:
-
-- a nested Java data-structure coursework archive under `javaproject/`
-- a `split learning/` folder with Python scripts and generated figures for split-learning style experiments, latency/utility trade-offs, caching behavior, rollback/commit decisions, robustness, and ablation-style plots
+Python experiments for split-learning style workflows: latency/utility trade-offs, caching behavior, rollback/commit decisions, robustness, and ablation-style plots. The repository also contains a nested Java data-structure coursework archive under `javaproject/`.
 
 ## Repository Structure
 
 ```text
+split_learning/    # Python experiment scripts and generated figures
 javaproject/       # Java data-structure and algorithm lab folders
-split learning/    # Python experiment scripts and generated figures
+```
+
+## Split Learning Experiment Area
+
+The `split_learning/` folder contains numbered experiment scripts such as `todo1.py`, `todo2.py`, and so on, plus generated `.png` figures. These scripts study performance and decision trade-offs in a split-learning or distributed-learning setting.
+
+Run one experiment script with:
+
+```bash
+python split_learning/todo1.py
 ```
 
 ## Java Coursework Area
@@ -23,16 +30,16 @@ cd javaproject/f28sg-ouc-lab1
 mvn test
 ```
 
-## Split Learning Experiment Area
+## Requirements
 
-The `split learning/` folder contains numbered experiment scripts such as `todo1.py`, `todo2.py`, and so on, plus generated `.png` figures. These scripts appear to study performance and decision trade-offs in a split-learning or distributed-learning setting.
-
-Run one experiment script with:
+The Python scripts use common scientific packages:
 
 ```bash
-python "split learning/todo1.py"
+pip install numpy matplotlib scikit-learn torch torchvision tensorflow
 ```
 
-## Notes
+Check the imports at the top of each script, since the experiments are independent.
 
-The repository name suggests multimodal split learning, but the current contents are mixed. This README documents the actual files present in the repository so visitors can understand what is inside.
+## License
+
+This project is licensed under the [MIT License](LICENSE).
