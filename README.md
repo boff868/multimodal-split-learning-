@@ -1,44 +1,39 @@
 # Multimodal Split Learning
 
-Python experiments for split-learning style workflows: latency/utility trade-offs, caching behavior, rollback/commit decisions, robustness, and ablation-style plots. The repository also contains a nested Java data-structure coursework archive under `javaproject/`.
+Python experiments for split-learning style workflows: latency/utility trade-offs, caching behavior, rollback/commit decisions, robustness, and ablation-style plots.
 
 ## Repository Structure
 
 ```text
-split_learning/    # Python experiment scripts and generated figures
-javaproject/       # Java data-structure and algorithm lab folders
+experiments/       # Numbered and named experiment drivers
+results/figures/   # Generated figures kept as reproducible results
 ```
+
+The unrelated Java coursework copy has been removed from this repository. It
+remains available in the standalone `javaproject` repository, giving each
+project one clear responsibility.
 
 ## Split Learning Experiment Area
 
-The `split_learning/` folder contains numbered experiment scripts such as `todo1.py`, `todo2.py`, and so on, plus generated `.png` figures. These scripts study performance and decision trade-offs in a split-learning or distributed-learning setting.
+The `experiments/` folder contains 11 ordered drivers with descriptive names.
+See the [experiment sequence](experiments/README.md) for the question answered
+at each stage.
 
 Run one experiment script with:
 
 ```bash
-python split_learning/todo1.py
-```
-
-## Java Coursework Area
-
-The `javaproject/` folder contains multiple independent Maven-based labs and demos, covering linked lists, stacks, queues, recursion, binary search trees, tries, priority queues, and sorting algorithms.
-
-Run a Java lab by entering its folder:
-
-```bash
-cd javaproject/f28sg-ouc-lab1
-mvn test
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+make run EXPERIMENT=01_queue_ttl.py
 ```
 
 ## Requirements
 
-The Python scripts use common scientific packages:
-
-```bash
-pip install numpy matplotlib scikit-learn torch torchvision tensorflow
-```
-
-Check the imports at the top of each script, since the experiments are independent.
+Dependencies are declared in `requirements.txt`. Run `make check` before
+committing; GitHub Actions performs the same syntax check for every push and
+pull request. All plots are written to `results/figures/` instead of being
+mixed with source files.
 
 ## License
 
